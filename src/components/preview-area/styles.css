@@ -1,0 +1,9 @@
+.preview-area {
+  height: 88px;
+  width: 100%;
+  display: flex;
+  font-size: 32px;
+  justify-content: flex-end;
+  align-items: flex-end;
+  padding-bottom: 8px;
+}

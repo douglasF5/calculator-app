@@ -1,0 +1,52 @@
+.toolbar {
+  position: absolute;
+  top: 0;
+  width: 100%;
+  display: flex;
+  justify-content: flex-end;
+  align-items: center;
+  padding-inline: 8px;
+  height: var(--toolbar-height);
+}
+
+.toolbar-left-slot {
+  display: flex;
+  justify-content: flex-end;
+  align-items: center;
+  padding-right: 10px;
+  width: 50%;
+}
+
+.toolbar-right-slot {
+  display: flex;
+  justify-content: flex-end;
+  align-items: center;
+  width: 50%;
+}
+
+.toolbar-button {
+  height: 36px;
+  width: 36px;
+  display: flex;
+  border-radius: 100%;
+  justify-content: center;
+  align-items: center;
+  border: none;
+  background-color: rgba(0, 0, 0, 0.2);
+  color: white;
+  outline: 1px solid rgba(255, 255, 255, 0.05);
+  outline-offset: -1px;
+  font-size: 20px;
+  transition:
+    transform 100ms ease-out,
+    background-color 100ms ease-out;
+}
+
+.toolbar-button:hover {
+  background-color: rgba(255, 255, 255, 0.01);
+  outline: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.toolbar-button:active {
+  transform: scale(110%);
+}

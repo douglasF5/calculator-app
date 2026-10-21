@@ -1,0 +1,55 @@
+.key-pad {
+  width: 100%;
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  grid-template-rows: repeat(5, 1fr);
+  gap: 6px;
+}
+
+.key {
+  width: 46px;
+  height: 46px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  border-radius: 100%;
+  border: none;
+  background-color: rgba(255, 255, 255, 0.15);
+  color: white;
+  font-size: 22px;
+  font-weight: 300;
+  text-transform: uppercase;
+  outline: 1px solid rgba(255, 255, 255, 0.1);
+  outline-offset: -1px;
+  transition:
+    transform 100ms ease-out,
+    background-color 100ms ease-out;
+}
+
+.key:hover,
+.key-pressed {
+  background-color: rgba(255, 255, 255, 0.25);
+}
+
+.key:active,
+.key-pressed {
+  transform: scale(110%);
+}
+
+.key.prominent {
+  background-color: #ff8300;
+}
+
+.key.emphasized {
+  background-color: rgba(255, 255, 255, 0.35);
+}
+
+.key.emphasized:hover,
+.key.emphasized.key-pressed:hover {
+  background-color: rgba(255, 255, 255, 0.45);
+}
+
+.key.prominent:hover,
+.key.prominent.key-pressed:hover {
+  filter: brightness(130%);
+}
