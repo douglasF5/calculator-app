@@ -1,0 +1,59 @@
+.toolbar {
+  width: 100%;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding-inline: 8px;
+  height: var(--toolbar-height);
+}
+
+.toolbar-left-slot {
+  position: relative;
+  display: flex;
+  justify-content: flex-end;
+  align-items: center;
+  transform: translateX(0);
+  transform-origin: left;
+  transition: transform 150ms ease-in;
+}
+
+.toolbar-left-slot.history-panel-open {
+  transform: translateX(-54px);
+}
+
+.toolbar-right-slot {
+  display: flex;
+  justify-content: flex-end;
+  align-items: center;
+}
+
+.toolbar-button {
+  height: 36px;
+  width: 36px;
+  display: flex;
+  border-radius: 100%;
+  justify-content: center;
+  align-items: center;
+  border: none;
+  background-color: rgba(0, 0, 0, 0.2);
+  color: white;
+  outline-offset: -1px;
+  font-size: 20px;
+  box-shadow:
+    0 -1px 0 0 rgba(255, 255, 255, 0.2),
+    0 1px 0 0 rgba(255, 255, 255, 0.2),
+    0 0 0 1px rgba(0, 0, 0, 0.6);
+  backdrop-filter: blur(10px);
+  transition:
+    transform 100ms ease-out,
+    background-color 100ms ease-out;
+}
+
+.toolbar-button:hover {
+  background-color: rgba(255, 255, 255, 0.04);
+}
+
+.toolbar-button.offset {
+  position: absolute;
+  right: 44px;
+}

@@ -1,0 +1,83 @@
+/* # Preview area */
+.preview-area {
+  height: 88px;
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  justify-content: flex-end;
+  align-items: flex-end;
+  padding: 8px;
+}
+
+.expression-snapshot {
+  text-align: right;
+  line-height: 100%;
+  font-size: 22px;
+  color: rgba(255, 255, 255, 0.5);
+}
+
+.result-string {
+  display: inline-block;
+  line-height: 100%;
+  font-size: 32px;
+  height: 34px;
+}
+
+/* # Keypad */
+.key-pad {
+  width: 100%;
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  grid-template-rows: repeat(5, 1fr);
+  gap: 6px;
+  padding: 0 8px;
+}
+
+.key {
+  width: 46px;
+  height: 46px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  border-radius: 100%;
+  border: none;
+  background-color: rgba(255, 255, 255, 0.15);
+  color: white;
+  font-size: 22px;
+  font-weight: 300;
+  text-transform: uppercase;
+  outline: 1px solid rgba(255, 255, 255, 0.1);
+  outline-offset: -1px;
+  transition:
+    transform 100ms ease-out,
+    background-color 100ms ease-out;
+}
+
+.key:hover,
+.key-pressed {
+  background-color: rgba(255, 255, 255, 0.25);
+}
+
+.key:active,
+.key-pressed {
+  transform: scale(110%);
+}
+
+.key.prominent {
+  background-color: var(--accent-color);
+}
+
+.key.emphasized {
+  background-color: rgba(255, 255, 255, 0.35);
+}
+
+.key.emphasized:hover,
+.key.emphasized.key-pressed {
+  background-color: rgba(255, 255, 255, 0.45);
+}
+
+.key.prominent:hover,
+.key.prominent.key-pressed {
+  filter: brightness(130%);
+}

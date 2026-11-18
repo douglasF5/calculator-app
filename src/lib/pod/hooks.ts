@@ -1,13 +1,18 @@
-import { useRef, useSyncExternalStore } from 'react';
+import { useEffect, useRef } from 'react';
 import { createPod, type Pod } from '../pod/pod';
+import { useRerenderTrigger } from '../use-rerender-trigger';
 
-/** Accesses the value inside the pod as reactive state. */
-export function usePodValue<S>(pod: Pod<S>) {
-  return useSyncExternalStore(
-    (callback) => pod.onUpdate(callback),
-    () => pod.value,
-    () => pod.value
-  );
+/** It binds a component so it can react to state changes. */
+export function usePodBiding(...input: Pod<any>[]) {
+  // - use an imperative rerender trigger to have more control and prevent react from biding directly to the pod
+  const rerender = useRerenderTrigger();
+
+  useEffect(() => {
+    // - subscribe the rerender trigger to each pod
+    const unsubscribeCallbacks = input.map(pod => pod.onUpdate(rerender));
+    // - unsubscribe each pod when it unmounts
+    return () => unsubscribeCallbacks.forEach(unsubscribe => unsubscribe());
+  }, [rerender]);
 }
 
 /** Creates a pod with a stable reference within the scope of a component. */

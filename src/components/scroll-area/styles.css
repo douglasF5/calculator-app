@@ -1,0 +1,86 @@
+.scroll-area-root {
+  display: flex;
+  flex-direction: column;
+  max-height: 100%;
+  min-height: 0;
+}
+
+.scroll-area-root.horizontal {
+  flex-direction: row;
+  max-width: 100%;
+  min-width: 0;
+}
+
+.scroll-area-viewport {
+  min-height: 0;
+  max-height: 100%;
+}
+
+.scroll-area-viewport.horizontal {
+  min-width: 0;
+  max-width: 100%;
+}
+
+.scroll-area-fade-block {
+  mask-image: linear-gradient(to bottom,
+      transparent 0,
+      black min(40px, var(--scroll-area-overflow-y-start)),
+      black calc(100% - min(40px, var(--scroll-area-overflow-y-end, 40px))),
+      transparent 100%);
+  mask-repeat: no-repeat;
+}
+
+.scroll-area-fade-inline {
+  mask-image: linear-gradient(to right,
+      transparent 0,
+      black min(40px, var(--scroll-area-overflow-x-start)),
+      black calc(100% - min(40px, var(--scroll-area-overflow-x-end, 40px))),
+      transparent 100%);
+  mask-repeat: no-repeat;
+}
+
+.scroll-area-fade-bottom {
+  mask-image: linear-gradient(to bottom,
+      black calc(100% - min(40px, var(--scroll-area-overflow-y-end, 40px))),
+      transparent 100%);
+  mask-repeat: no-repeat;
+}
+
+.scroll-area-scrollbar {
+  display: flex;
+  justify-content: center;
+  background-color: transparent;
+  width: 1rem;
+  margin: 1px;
+  opacity: 0;
+  transition: opacity 150ms;
+  pointer-events: none;
+
+  &[data-scrolling] {
+    transition-duration: 0ms;
+  }
+
+  &[data-hovering],
+  &[data-scrolling] {
+    opacity: 1;
+    pointer-events: auto;
+  }
+}
+
+.scroll-area-scrollbar.horizontal {
+  flex-direction: column;
+  justify-content: center;
+  height: 1rem;
+}
+
+.scroll-area-thumb {
+  width: 8px;
+  border-radius: 8px;
+  background-color: rgb(100, 100, 100);
+}
+
+.scroll-area-thumb.horizontal {
+  height: 8px;
+  border-radius: 8px;
+  background-color: rgb(100, 100, 100);
+}

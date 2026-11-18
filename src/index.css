@@ -41,6 +41,7 @@ body {
   text-rendering: optimizeSpeed;
   line-height: 1.5;
   font-family: system-ui;
+  background-color: black;
 }
 
 /* A elements that don't have a class get default styles */
@@ -97,4 +98,49 @@ h5,
 h6 {
   font-family: system-ui;
   font-weight: 500;
+}
+
+/* Colors */
+:root {
+  color-scheme: dark;
+  --toolbar-height: 48px;
+  --header-height: 32px;
+  --accent-color: #ff8300;
+  /* UI logger */
+  --error-accent: rgba(255, 110, 110, 1);
+  --success-accent: rgba(80, 200, 110, 1);
+  --composing-accent: rgb(140, 110, 200);
+}
+
+/* Utilities */
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  clip-path: inset(50%);
+  white-space: nowrap;
+  border-width: 0;
+}
+
+.lineIt {
+  outline: 1px solid var(--outline-color, white) !important;
+  outline-offset: -1px;
+}
+
+.lineRed {
+  --outline-color: red;
+}
+
+.linePurple {
+  --outline-color: purple;
+}
+
+.hide-scrollbar {
+  overflow: auto; /* Ensures the element remains scrollable */
+  scrollbar-width: none; /* Firefox, Chrome 121+, Edge 121+, Safari 18.2+ */
+  -ms-overflow-style: none; /* Legacy Internet Explorer and Edge */
 }

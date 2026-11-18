@@ -1,1 +1,0 @@
-export type UnwrappedSet<S extends Set<unknown>> = NonNullable<ReturnType<ReturnType<S['values']>['next']>['value']>;

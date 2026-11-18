@@ -1,0 +1,236 @@
+/* Panel */
+.logs-panel-container {
+  overflow-y: hidden;
+  max-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding-top: var(--header-height);
+  width: 400px;
+  background-color: black;
+  background-image: linear-gradient(rgba(255, 255, 255, 0.05));
+  border-left: 1px solid rgba(255, 255, 255, 0.06);
+}
+
+/* Header */
+.logs-panel-header-container {
+  display: flex;
+  flex-direction: column;
+  padding-inline: 16px;
+}
+
+.info-icon {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  margin-left: auto;
+}
+
+.info-icon.state-machine {
+  margin-left: auto;
+  margin-right: 4px;
+}
+
+.logs-panel-description {
+  color: rgba(255, 255, 255, 0.5);
+  font-size: 14px;
+}
+
+/* State machine status section */
+.state-machine-section-container {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  padding: 8px 16px 0 16px;
+  color: rgba(110, 110, 110, 1);
+}
+
+.state-machine-status-chip[data-state="composing"] {
+  --chip-accent: var(--composing-accent);
+}
+
+.state-machine-status-chip[data-state="default"] {
+  --chip-accent: white;
+}
+
+.state-machine-status-chip[data-state="exception"] {
+  --chip-accent: var(--error-accent);
+}
+
+.state-machine-status-chip[data-state="result"] {
+  --chip-accent: var(--success-accent);
+}
+
+.state-machine-status-chip {
+  border: 1px solid var(--chip-accent, white);
+  border-radius: 20px;
+  padding-inline: 6px;
+  font-size: 13px;
+  font-family: monospace;
+  color: var(--chip-accent);
+}
+
+.state-machine-status-chip[data-variant="previous"] {
+  border-style: dashed;
+}
+
+/* Logs list */
+.log-items-list-content-container {
+  display: flex;
+  flex-direction: column;
+  padding: 16px;
+  gap: 1px;
+}
+
+.log-items-list-content-container.sub-list-container {
+  padding: 4px 0 0;
+}
+
+/* Log item */
+.log-item-container {
+  list-style-type: none;
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  padding: 5px 4px;
+  gap: 2px;
+  font-family: monospace;
+  font-size: 12px;
+  border-top: 1px solid rgba(255, 255, 255, 0.12);
+  color: rgba(255, 255, 255, 0.9);
+}
+
+.log-item-container.borderless-container+.log-item-container {
+  border-top: 1px solid transparent;
+}
+
+.log-item-header {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.log-item-expandable-header {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.log-item-expandable-trigger {
+  display: flex;
+  flex-grow: 1;
+  align-items: center;
+  border: none;
+  background-color: transparent;
+  color: inherit;
+  border-radius: 2px;
+  gap: 6px;
+}
+
+.log-item-expandable-trigger:hover {
+  background-color: rgba(255, 255, 255, 0.1);
+}
+
+/* Log item badge */
+.log-badge-container {
+  font-size: 10px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding-inline: 3px;
+  min-width: 14px;
+  height: 14px;
+  border-radius: 24px;
+}
+
+.log-badge-container[data-open="true"] {
+  transform: rotate(90deg);
+}
+
+.log-badge-container.count {
+  font-size: 10px;
+  font-weight: 600;
+  color: black;
+  background-color: rgba(255, 255, 255, 0.6);
+}
+
+.log-badge-container.error,
+.log-badge-container.success {
+  color: var(--accent-color, rgba(255, 255, 255, 0.9));
+  border: 1px solid var(--accent-color);
+  padding: 0;
+  width: 14px;
+}
+
+.log-badge-container.info {
+  color: rgba(255, 255, 255, 0.6);
+  border: 1px solid rgba(255, 255, 255, 0.6);
+  padding: 0;
+  width: 14px;
+  transform: rotate(180deg);
+}
+
+.log-badge-container.info:hover,
+.log-detail-card-trigger[data-popup-open]>.log-badge-container.info {
+  color: rgba(0, 0, 0, 1);
+  border: 1px solid rgba(255, 255, 255, 1);
+  background-color: rgba(255, 255, 255, 1);
+  padding: 0;
+  width: 14px;
+}
+
+.log-badge-container.inline {
+  display: inline-flex;
+}
+
+.log-badge-container.inline:hover {
+  color: inherit;
+  background-color: inherit;
+  border: 1px solid rgba(255, 255, 255, 0.6);
+}
+
+/* Detail cards */
+.log-detail-card-content-container {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  padding: 8px 12px;
+}
+
+.log-detail-card-overline {
+  font-size: 13px;
+  color: rgba(255 255 255 / 0.6);
+}
+
+.log-detail-card-trigger {
+  border: none;
+  background-color: transparent;
+}
+
+/* Utilities */
+.error {
+  --accent-color: var(--error-accent);
+  --accent-bg-color: rgba(255, 0, 0, 0.1);
+}
+
+.success {
+  --accent-color: var(--success-accent);
+}
+
+.text-accent {
+  color: var(--accent-color, rgba(255, 255, 255, 0.9));
+}
+
+.text-emphasized {
+  font-weight: 600;
+}
+
+.borderless-container {
+  border-radius: 6px;
+  border-top: 1px solid transparent;
+  background-color: var(--accent-bg-color, transparent);
+}
+
+.left-indent {
+  padding-left: 20px;
+}

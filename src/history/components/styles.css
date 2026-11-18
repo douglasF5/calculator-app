@@ -1,0 +1,117 @@
+.history-panel-resizeable-container {
+  height: 100%;
+  overflow: hidden;
+  transition: width 150ms ease-in;
+}
+
+.history-panel-resizeable-container.open {
+  width: 225px;
+}
+
+.history-panel-resizeable-container.closed {
+  width: 0px;
+}
+
+.history-panel {
+  overflow-y: hidden;
+  width: 225px;
+  height: 100%;
+  background-color: black;
+  background-image: linear-gradient(rgba(255, 255, 255, 0.07));
+  padding-top: calc(var(--toolbar-height) + 12px);
+}
+
+.history-entries-list-container {
+  min-height: 0;
+  height: 100%;
+}
+
+.history-entries-list {
+  display: flex;
+  flex-direction: column;
+  position: relative;
+  padding: 0 12px 8px 12px;
+}
+
+.history-entries-group-header {
+  position: sticky;
+  top: 0;
+  padding-inline: 8px;
+  padding-block: 8px;
+  font-size: 12px;
+  font-weight: 600;
+  color: rgba(255, 255, 255, 0.5);
+  background-color: black;
+  background-image: linear-gradient(rgba(255, 255, 255, 0.07));
+}
+
+.history-entry {
+  list-style: none;
+  border-top: 1px solid rgba(255, 255, 255, 0.12);
+}
+
+.history-entry.selected,
+.history-entry.selected + .history-entry {
+  border-top: 1px solid transparent;
+}
+
+.history-entry-button.selected {
+  background-color: rgba(255, 255, 255, 0.21);
+}
+
+.history-entry-button {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  width: 100%;
+  border: none;
+  border-radius: 10px;
+  padding: 20px 6px;
+  gap: 4px;
+  background-color: transparent;
+}
+
+.history-entry-overline {
+  font-size: 11px;
+  line-height: 100%;
+  color: rgba(255, 255, 255, 0.5);
+}
+
+.history-entry-content {
+  font-size: 13px;
+  line-height: 100%;
+  color: rgba(255, 255, 255, 1);
+}
+
+/* # Menu */
+.context-menu-popup {
+  min-width: 150px;
+  display: flex;
+  flex-direction: column;
+  padding: 4px;
+  position: relative;
+  outline: 1px solid rgba(255, 255, 255, 0.1);
+  outline-offset: -1px;
+  padding-block: 0.25rem;
+  border-radius: 10px;
+  background-color: rgba(25, 25, 25, 0.9);
+  backdrop-filter: blur(10px);
+}
+
+.context-menu-item {
+  display: grid;
+  grid-template-columns: 14px 1fr;
+  align-items: center;
+  grid-template-areas: "check-icon item-label";
+  gap: 4px;
+  padding: 2px 8px;
+  font-size: 13px;
+  color: rgba(255, 255, 255, 0.8);
+  background-color: transparent;
+  border-radius: 6px;
+
+  &:hover {
+    cursor: pointer;
+    background-color: var(--accent-color);
+  }
+}

@@ -1,38 +1,45 @@
-import { ClockIcon } from '@phosphor-icons/react';
 import './App.css';
-import { KeyPad } from './components/key-pad/key-pad';
-import { MenuButton, SidebarButton } from './components/toolbar/toolbar';
-import { useKeyboardKeys } from './actions/actions';
-import { PreviewArea } from './components/preview-area/preview-area';
+import { useKeyboardKeys } from './calculator/events';
+import { HistoryPanel } from './history/components/history-panel';
+import { KeyPad } from './calculator/components/key-pad';
+import { PreviewArea } from './calculator/components/preview-area';
+import { useEffect } from 'react';
+import { historyLocalStorageLog } from './log';
+import { loadHistory, saveHistory } from './history/actions';
+import { LogsPanel } from './ui-logger/components/logs-panel';
+import { AppHeader } from './header/header';
+import { Toolbar } from './calculator/components/toolbar/toolbar';
 
 function App() {
+  // Bind keyboard events
   useKeyboardKeys();
+  // Load/save history data
+  useEffect(() => {
+    historyLocalStorageLog.info('Loading history...');
+    loadHistory();
+    window.addEventListener('unload', saveHistory);
+    return () => {
+      window.removeEventListener('unload', saveHistory);
+    };
+  }, []);
+
   return (
-    <main className="page-background">
-      <section className="section-container">
-        <h1>Calculator</h1>
-        <div className="calculator-container">
-          <div className="toolbar">
-            <div className='toolbar-left-slot'>
-              <SidebarButton />
-            </div>
-            <div className='toolbar-right-slot'>
-              <MenuButton />
-            </div>
-          </div>
-          <div className="history-panel">
-            <div className="history-empty-state">
-              <ClockIcon size={32} />
-              <p>No History</p>
+    <div className="page-container dotted-background">
+      <AppHeader />
+      <main className="page-main">
+        <section className="section-container">
+          <div className="calculator-container">
+            <HistoryPanel />
+            <div className="calculations-panel">
+              <Toolbar />
+              <PreviewArea />
+              <KeyPad />
             </div>
           </div>
-          <div className="calculations-panel">
-            <PreviewArea />
-            <KeyPad />
-          </div>
-        </div>
-      </section>
-    </main>
+        </section>
+        <LogsPanel />
+      </main>
+    </div>
   );
 }
 
