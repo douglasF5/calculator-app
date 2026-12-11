@@ -1,32 +1,39 @@
-# React + TypeScript + Vite
+# Calculator
 
-This template provides a minimal setup to get React working in Vite with HMR and some Oxlint rules.
+A calculator application built with React and TypeScript.
 
-Currently, two official plugins are available:
+## About
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+This project was developed as a learning exercise to explore JavaScript, TypeScript, React, and the implementation of a calculator from scratch.
 
-## React Compiler
+All code was written manually. No AI-generated code was used in this project.
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+## Features
 
-## Expanding the Oxlint configuration
+- Basic mathematical expression parsing and evaluation
+- Operator precedence
+- Input via UI and keyboard
+- Calculation history with local persistence
+- Logging and log management
 
-If you are developing a production application, we recommend enabling type-aware lint rules by installing `oxlint-tsgolint` and editing `.oxlintrc.json`:
+## Architecture
 
-```json
-{
-  "$schema": "./node_modules/oxlint/configuration_schema.json",
-  "plugins": ["react", "typescript", "oxc"],
-  "options": {
-    "typeAware": true
-  },
-  "rules": {
-    "react/rules-of-hooks": "error",
-    "react/only-export-components": ["warn", { "allowConstantExport": true }]
-  }
-}
+The application separates the user interface from the expression-processing logic.
+
+The core calculation engine follows a three-stage pipeline:
+
+1. **Tokenizer** – Converts the input expression into a sequence of typed tokens.
+2. **Parser / Syntax Validator** – Validates the expression and prepares it for evaluation.
+3. **Evaluator** – Processes the tokens, applies operator precedence, and produces the final result.
+
+The calculation engine is independent of the UI, keeping expression processing separate from input handling, state management, and presentation.
+
+## Running locally
+
+```bash
+# Install dependencies
+pnpm install
+
+# Start the development server
+pnpm dev
 ```
-
-See the [Oxlint rules documentation](https://oxc.rs/docs/guide/usage/linter/rules) for the full list of rules and categories.
