@@ -17,6 +17,11 @@ The stack:
 > [!Note]
 > Since this was a hands-on project, all code was written manually. AI models were only used outside the codebase for modeling and research purposes.
 
+## App screenshot
+
+![App screenshot](./public/app-screenshot.png)
+The UI was inspired by the native calculator app on Mac.
+
 ## Features
 
 - Basic mathematical expression parsing and evaluation with operator precedence rules.

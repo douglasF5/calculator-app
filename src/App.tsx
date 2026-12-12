@@ -5,7 +5,7 @@ import { KeyPad } from './calculator/components/key-pad';
 import { PreviewArea } from './calculator/components/preview-area';
 import { useEffect } from 'react';
 import { historyLocalStorageLog } from './log';
-import { loadHistory, saveHistory } from './history/actions';
+import { loadHistory } from './history/actions';
 import { LogsPanel } from './ui-logger/components/logs-panel';
 import { AppHeader } from './header/header';
 import { Toolbar } from './calculator/components/toolbar/toolbar';
