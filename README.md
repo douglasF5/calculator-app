@@ -14,7 +14,7 @@ The stack:
 - [React](https://react.dev/)
 - [Base UI](https://base-ui.com/)
 
-> [!Tip]
+> [!Note]
 > Since this was a hands-on project, all code was written manually. AI models were only used outside the codebase for modeling and research purposes.
 
 ## Features
