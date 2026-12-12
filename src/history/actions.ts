@@ -58,7 +58,6 @@ export function deleteSelectedEntry() {
   // not checking if the group wasn't found because the findIndicesById function is suppose to return the group index as -1 only when the entry index is also -1
   if (mbEntryIndex < 0) return;
 
-
   // == entry is the last one – remove group entirely
   if ($historyEntriesPod.value[mbGroupIndex][1].length === 1) {
     // == group is the last one – set state to null
@@ -147,7 +146,7 @@ export function saveHistory() {
       return;
     }
     // == failed to stringfy
-    historyLocalStorageLog.warn('Fail to parse history to save it', parseResult.content);
+    historyLocalStorageLog.warn('Fail to parse history before saving it', parseResult.content);
     return;
   }
 

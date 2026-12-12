@@ -17,10 +17,6 @@ function App() {
   useEffect(() => {
     historyLocalStorageLog.info('Loading history...');
     loadHistory();
-    window.addEventListener('unload', saveHistory);
-    return () => {
-      window.removeEventListener('unload', saveHistory);
-    };
   }, []);
 
   return (
