@@ -2,7 +2,6 @@ import { createEnumObject, type EnumObjectMember } from '../lib/enum-object';
 import { getStateMachineUpdater, type TransitionsDescriptor } from '../lib/get-state-machine-updater';
 import { createPod } from '../lib/pod/pod';
 import { stateMachineLog } from '../log';
-import { printUiLog } from '../ui-logger/actions';
 
 export const inputStates = createEnumObject(['default', 'composing', 'result', 'exception']);
 export type InputState = EnumObjectMember<typeof inputStates>;

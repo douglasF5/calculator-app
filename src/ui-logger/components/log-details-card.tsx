@@ -52,7 +52,3 @@ export function LogDetailsCardContent({ variant }: { variant: InfoLog['type']; }
     }
   }
 }
-
-function Chip({ label }: { label: string; }) {
-  return <span>{label}</span>;
-}
