@@ -1,32 +1,51 @@
-# Calculator
+# Calculator app
 
-A calculator application built with React and TypeScript.
+A calculator application built as a practice project to explore the tools and techniques involved in implementing a simple calculator from scratch.
 
-## About
+The goals:
 
-This project was developed as a learning exercise to explore JavaScript, TypeScript, React, and the implementation of a calculator from scratch.
+- Explore programming techniques for writing a tokenizer, syntax validator, expression evaluator, and UI logger.
+- Apply UI architectural patterns I've learned previously.
+- Experiment with some of my own code utilities, such as Pod (external state store), Result (a concrete type that represents the output of a function), among others.
 
-All code was written manually. No AI-generated code was used in this project.
+The stack:
+
+- [TypeScript](https://www.typescriptlang.org/)
+- [React](https://react.dev/)
+- [Base UI](https://base-ui.com/)
+
+> [!Tip]
+> Since this was a hands-on project, all code was written manually. AI models were only used outside the codebase for modeling and research purposes.
 
 ## Features
 
-- Basic mathematical expression parsing and evaluation
-- Operator precedence
-- Input via UI and keyboard
-- Calculation history with local persistence
-- Logging and log management
+- Basic mathematical expression parsing and evaluation with operator precedence rules.
+- Input via UI and keyboard.
+- Calculation history with local persistence.
+- Logging and log management.
 
 ## Architecture
 
-The application separates the user interface from the expression-processing logic.
+The app is organized into layers and modules. Each layer has well-defined responsibilities and interacts with other layers, while modules group related features.
 
-The core calculation engine follows a three-stage pipeline:
+### Layers
 
-1. **Tokenizer** – Converts the input expression into a sequence of typed tokens.
-2. **Parser / Syntax Validator** – Validates the expression and prepares it for evaluation.
-3. **Evaluator** – Processes the tokens, applies operator precedence, and produces the final result.
+![General Architecture diagram](./public/general-architecture.png)
 
-The calculation engine is independent of the UI, keeping expression processing separate from input handling, state management, and presentation.
+UI presentation, event handling, and state management are separate from actions and core logic, resulting in a more modular system that is easier to test and integrate with.
+
+- **Module Actions** represent the features each module offers. They can be invoked by the UI and event handlers, interact with state, and consume core logic.
+- **Core Logic** typically lives in pure functions focused on very specific tasks.
+
+### Modules
+
+![Modules diagram](./public/modules.png)
+
+Expression processing follows a three-stage pipeline:
+
+1. **Tokenization** – Converts the input expression into a sequence of valid, typed tokens.
+2. **Syntax Validation** – Ensures the expression is valid according to internal rules.
+3. **Evaluation** – Processes the tokens, applies operator precedence, and produces the final result.
 
 ## Running locally
 
